@@ -7,7 +7,9 @@ use App\Http\Controllers\QrController;
 use App\Http\Middleware\AdminAuth;
 use Illuminate\Support\Facades\Route;
 
-Route::redirect('/', '/admin');
+Route::get('/', function () {
+    return response('Flashcard Bergambar is running', 200);
+});
 
 // Publik: dibuka dari QR Code, tanpa login.
 Route::get('/flashcard/{flashcard}', [PublicFlashcardController::class, 'show'])->name('flashcard.show');
