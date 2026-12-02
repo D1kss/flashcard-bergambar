@@ -1,0 +1,135 @@
+:root {
+    --sky: #92cef2;
+    --purple: #a583cc;
+    --purple-dark: #6d4a9c;
+    --navy: #0f2f7f;
+    --yellow: #ffe594;
+    --coral: #f9775f;
+    --white: #fff;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--sky);
+    color: var(--navy);
+    font: 500 18px/1.5 'Fredoka', 'Nunito', 'Segoe UI', sans-serif;
+}
+a { color: var(--navy); }
+img { max-width: 100%; }
+.page { max-width: 1000px; margin: 0 auto; padding: 16px; }
+.narrow { max-width: 680px; }
+.card {
+    background: var(--white);
+    border-radius: 28px;
+    border: 3px dashed var(--purple);
+    outline: 8px solid var(--white);
+    outline-offset: -1px;
+    padding: 20px;
+    margin: 0 8px 24px;
+}
+.center { text-align: center; }
+.ribbon {
+    width: fit-content;
+    margin: 0 auto 20px;
+    padding: 6px 28px;
+    background: var(--purple);
+    color: var(--white);
+    border-radius: 18px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-align: center;
+}
+.grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); }
+.grid img { height: 180px; object-fit: contain; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 12px 0; }
+.btn {
+    display: inline-block;
+    border: 0;
+    border-radius: 999px;
+    padding: 10px 20px;
+    background: #cdeafd;
+    color: var(--navy);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 4px 0 rgba(15, 47, 127, .18);
+}
+.btn:active { transform: translateY(2px); }
+.btn:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+.btn:disabled, .btn.disabled { opacity: .4; cursor: default; box-shadow: none; transform: none; }
+.primary { background: var(--purple-dark); color: var(--white); }
+.yellow { background: var(--yellow); }
+.danger { background: var(--coral); color: var(--white); }
+.big { font-size: 1.3rem; padding: 14px 30px; }
+label { display: block; margin: 12px 0 4px; font-weight: 600; }
+input[type="text"], input[type="password"], input[type="file"] {
+    width: 100%;
+    padding: 10px 14px;
+    border: 2px solid #d9c9ee;
+    border-radius: 14px;
+    font: inherit;
+    color: var(--navy);
+}
+#flashcard-form > .btn, form.card > .btn { display: block; margin: 16px auto; }
+.preview { display: block; max-height: 300px; margin: 0 auto; border-radius: 18px; }
+.notice { background: var(--yellow); border-radius: 14px; padding: 8px 14px; text-align: center; }
+.error { color: #a3210c; }
+.hint { font-size: .9rem; color: var(--purple-dark); }
+.qr { width: min(300px, 100%); }
+.url { overflow-wrap: anywhere; }
+
+/* Halaman belajar anak */
+.lesson { padding-top: 24px; }
+.lesson-picture img { display: block; width: 100%; max-height: 520px; object-fit: contain; border-radius: 28px; }
+.lesson-text { text-align: center; }
+.lesson h1 {
+    margin: 8px 0 0;
+    font-size: clamp(2.4rem, 11vw, 4rem);
+    line-height: 1.1;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+}
+.translation {
+    background: var(--yellow);
+    color: var(--purple-dark);
+    border-radius: 999px;
+    padding: 6px 20px;
+    font-size: 1.7rem;
+    font-weight: 600;
+}
+.sentence { display: flex; gap: 12px; align-items: center; text-align: left; border-radius: 18px; padding: 12px 16px; font-size: 1.25rem; }
+.sentence.en { background: #c8e8fd; }
+.sentence.id { background: #fff0bd; color: var(--purple-dark); }
+.tag { background: var(--white); border-radius: 50%; min-width: 40px; height: 40px; display: grid; place-items: center; font-size: .9rem; font-weight: 700; }
+.helper { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.helper img { width: 110px; flex: none; }
+.pronunciation { background: #efe6fb; color: var(--purple-dark); border-radius: 20px; padding: 12px 18px; font-size: 1.2rem; }
+.pronunciation strong { display: block; font-size: .85rem; text-transform: uppercase; }
+.pager { justify-content: space-between; padding: 0 8px; }
+
+@media (min-width: 800px) {
+    .lesson { display: grid; grid-template-columns: 1.15fr 1fr; gap: 8px 28px; align-items: center; }
+    .lesson > .ribbon { grid-column: 1 / -1; justify-self: center; margin-bottom: 0; }
+    .lesson h1 { font-size: 3.2rem; }
+}
+
+/* Kartu fisik */
+.print-cards { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+.print-card { width: 280px; aspect-ratio: 945 / 1417; }
+.back { position: relative; }
+.back > img:first-child { display: block; width: 100%; height: 100%; }
+.back-qr { position: absolute; left: 19.9%; top: 69.02%; width: 25.82%; }
+
+@media print {
+    body { background: var(--white); }
+    .no-print { display: none !important; }
+    .page { padding: 0; margin: 0; max-width: none; }
+    .card { border: 0; outline: 0; padding: 0; margin: 0; }
+    .print-cards { gap: 8mm; }
+    .print-card { width: 80mm; height: 120mm; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
